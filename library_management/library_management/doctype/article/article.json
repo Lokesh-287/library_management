@@ -10,10 +10,15 @@
   "article_name",
   "image",
   "author",
-  "description",
+  "creation_date",
+  "c_date",
+  "column_break_ewvm",
   "isbn",
   "status",
-  "publisher"
+  "publisher",
+  "total_books_quantity",
+  "section_break_wogd",
+  "description"
  ],
  "fields": [
   {
@@ -46,9 +51,12 @@
   {
    "fieldname": "isbn",
    "fieldtype": "Data",
-   "label": "ISBN"
+   "label": "ISBN",
+   "reqd": 1,
+   "unique": 1
   },
   {
+   "default": "Available",
    "fieldname": "status",
    "fieldtype": "Select",
    "label": "Status ",
@@ -58,12 +66,41 @@
    "fieldname": "publisher",
    "fieldtype": "Data",
    "label": "Publisher "
+  },
+  {
+   "fieldname": "column_break_ewvm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_wogd",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "total_books_quantity",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "Total Books Quantity",
+   "options": "Article"
+  },
+  {
+   "default": "Today",
+   "fieldname": "creation_date",
+   "fieldtype": "Date",
+   "label": "Creation Date"
+  },
+  {
+   "default": "Today",
+   "fieldname": "c_date",
+   "fieldtype": "Date",
+   "hidden": 1,
+   "label": "C Date"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-01-09 16:09:45.550457",
+ "modified": "2026-01-22 15:36:32.449460",
  "modified_by": "Administrator",
  "module": "Library Management",
  "name": "Article",

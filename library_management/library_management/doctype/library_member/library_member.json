@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "field:first_name",
+ "autoname": "LM-.#####",
  "creation": "2026-01-09 16:12:05.290903",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -52,11 +52,11 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-01-09 16:14:16.054798",
+ "modified": "2026-01-12 12:30:02.274894",
  "modified_by": "Administrator",
  "module": "Library Management",
  "name": "Library Member",
- "naming_rule": "By fieldname",
+ "naming_rule": "Expression (old style)",
  "owner": "Administrator",
  "permissions": [
   {

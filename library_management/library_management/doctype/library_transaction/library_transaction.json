@@ -9,9 +9,11 @@
   "library_transaction_section",
   "article",
   "library_member",
+  "name1",
   "type",
   "date",
-  "amended_from"
+  "amended_from",
+  "quantity"
  ],
  "fields": [
   {
@@ -55,13 +57,27 @@
    "print_hide": 1,
    "read_only": 1,
    "search_index": 1
+  },
+  {
+   "fetch_from": "library_member.full_name",
+   "fieldname": "name1",
+   "fieldtype": "Data",
+   "label": "Name",
+   "read_only": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "quantity",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "Quantity"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-01-09 16:31:13.195855",
+ "modified": "2026-01-22 14:28:33.270095",
  "modified_by": "Administrator",
  "module": "Library Management",
  "name": "Library Transaction",
