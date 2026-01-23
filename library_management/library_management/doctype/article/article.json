@@ -16,7 +16,9 @@
   "isbn",
   "status",
   "publisher",
-  "total_books_quantity",
+  "total_quantity",
+  "quantity_available",
+  "quantity_issued",
   "section_break_wogd",
   "description"
  ],
@@ -60,7 +62,7 @@
    "fieldname": "status",
    "fieldtype": "Select",
    "label": "Status ",
-   "options": "Issued\nAvailable"
+   "options": "Available\nNot Available"
   },
   {
    "fieldname": "publisher",
@@ -76,14 +78,6 @@
    "fieldtype": "Section Break"
   },
   {
-   "default": "1",
-   "fieldname": "total_books_quantity",
-   "fieldtype": "Int",
-   "hidden": 1,
-   "label": "Total Books Quantity",
-   "options": "Article"
-  },
-  {
    "default": "Today",
    "fieldname": "creation_date",
    "fieldtype": "Date",
@@ -95,12 +89,27 @@
    "fieldtype": "Date",
    "hidden": 1,
    "label": "C Date"
+  },
+  {
+   "fieldname": "total_quantity",
+   "fieldtype": "Int",
+   "label": "Total_Quantity"
+  },
+  {
+   "fieldname": "quantity_available",
+   "fieldtype": "Int",
+   "label": "Quantity_Available"
+  },
+  {
+   "fieldname": "quantity_issued",
+   "fieldtype": "Int",
+   "label": "Quantity_Issued"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-01-22 15:36:32.449460",
+ "modified": "2026-01-23 11:59:01.740546",
  "modified_by": "Administrator",
  "module": "Library Management",
  "name": "Article",

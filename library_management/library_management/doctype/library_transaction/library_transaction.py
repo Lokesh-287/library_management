@@ -9,40 +9,83 @@ class LibraryTransaction(Document):
             self.validate_membership()
             self.validate_issue()
             self.validate_maximum_limit()
-            #issue use panra nala - la send panrom atha anga add panra apo kami aagikim
-            # self.update_stock_quantity(-self.quantity)
+            self.update_article_stock(-self.quantity)
 
         elif self.type == "Return":
             self.validate_return()
-            # self.update_stock_quantity(self.quantity)
+            self.update_article_stock(self.quantity)
+            self.set_transaction_id()
 
-    # def update_stock_quantity(self,quantity):
-    #     article=frappe.get_doc("Article",self.article)
-    #     #update issue 
-    #     article.no_of_books_avaliable=(article.no_of_books_avaliable or 0)+quantity
+    def set_transaction_id(self):
+        issued_id=frappe.db.get_value(
+            "Library Transaction",
+            {
+                "article":self.article,
+                'library_member':self.library_member,
+                "is_returned":0,
+                'docstatus':DocStatus.submitted()
+            },
+            "name"
+        )
+        print("11111",issued_id)
+        if(not issued_id):
+            print("22222")
 
-    #     #update avaliable
-    #     article.no_of_books_issued= ( article.no_of_books_issued or 0 )- quantity
-    #     if article.no_of_books_avaliable <= 0 :
-    #         article.status="Issued"
-    #     else:
-    #         article.status="Available"
-    #     article.save()
+            frappe.throw(f'{self.article} have not purchased by {self.library_member} you cant return this !')
+        self.db_set("transaction_id",issued_id)
+        self.db_set("is_returned",1)
+        frappe.db.set_value(
+            "Library Transaction",
+            issued_id,
+            {
+                "transaction_id":self.name,
+                "is_returned":1
+            } 
+        )
+        
+        # print("22222")
+        return
+    
+    def update_article_stock(self, qty_change):
+        article = frappe.get_doc("Article", self.article)
+        # Update Quantity Available
+        article.quantity_available = (article.quantity_available or 0) + qty_change
+        # Update Quantity Issued 
+        article.quantity_issued = (article.quantity_issued or 0) - qty_change
+        # options: "Available" or "Not Available"
+        if article.quantity_available <= 0:
+            article.status = "Not Available"
+        else:
+            article.status = "Available"
+        article.save()
 
     def validate_issue(self):
         
         article = frappe.get_doc("Article", self.article)
-        if self.quantity<=0:
-            frappe.throw("Number of books must be greater than zero")
-        if article.total_books_quantity < self.quantity :
-            frappe.throw(f'{article.article_name} has only {article.total_books_avaliable} books ')
+        if (self.quantity or 0) <= 0:
+            frappe.throw("Quantity must be greater than zero.")
+        if (article.quantity_available or 0) < self.quantity:
+            frappe.throw(f"Insufficient stock for {article.article_name}. Available: {article.quantity_available}")
+        isExist=frappe.db.exists(  
+            "Library Transaction",
+            {
+                "article":self.article,
+                "library_member":self.library_member,
+                "is_returned":0,
+                "docstatus": DocStatus.submitted()
+            }
+        )
+        if(isExist):
+            frappe.throw(f'{self.article} is alreay is your hand you cant purchase the same book twise ')
 
     def validate_return(self):
         article = frappe.get_doc("Article", self.article)
-        if self.quantity <=0:
-            frappe.throw("No of books should greater than Zero")
-        # if article.no_of_books_issued < self.quantity:
-        #     frappe.throw(f"Only {article.total_books_avaliable} copies of {article.article_name}")
+        if (self.quantity or 0) <= 0:
+            frappe.throw("Quantity must be greater than zero.")
+            
+        if (article.quantity_issued or 0) < self.quantity:
+            frappe.throw(f"Cannot return {self.quantity} books. Only {article.quantity_issued} are currently issued.")
+        
     def validate_maximum_limit(self):
         max_articles = frappe.db.get_single_value("Library Settings", "maximum_number_of_issued_articles")
         count = frappe.db.count(
@@ -69,10 +112,3 @@ class LibraryTransaction(Document):
         )
         if not valid_membership:
             frappe.throw("The member does not have a valid membership")
-        
-    # def on_cancel(self):
-    #     if self.type=="Issue":
-    #         self.update_stock_quantity(self.quantity)
-    #     elif self.type=="Return":
-    #         self.update_stock_quantity(-self.quantity)
-

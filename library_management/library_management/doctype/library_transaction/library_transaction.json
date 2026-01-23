@@ -13,7 +13,9 @@
   "type",
   "date",
   "amended_from",
-  "quantity"
+  "quantity",
+  "transaction_id",
+  "is_returned"
  ],
  "fields": [
   {
@@ -69,15 +71,26 @@
    "default": "1",
    "fieldname": "quantity",
    "fieldtype": "Int",
-   "hidden": 1,
    "label": "Quantity"
+  },
+  {
+   "fieldname": "transaction_id",
+   "fieldtype": "Link",
+   "label": "Transaction ID ",
+   "options": "Library Transaction"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_returned",
+   "fieldtype": "Check",
+   "label": "Is_Returned"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-01-22 14:28:33.270095",
+ "modified": "2026-01-23 15:40:09.725348",
  "modified_by": "Administrator",
  "module": "Library Management",
  "name": "Library Transaction",

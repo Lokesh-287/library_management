@@ -7,7 +7,7 @@ frappe.query_reports["Article Report"] = {
             fieldname:"status",
             label:"Status",
             fieldtype:"Select",
-            options:["","Issued","Available"]
+            options:["","Not Available","Available"]
         },{
             fieldname:"isbn",
             label:"ISBN",

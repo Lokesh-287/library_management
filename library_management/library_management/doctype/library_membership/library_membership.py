@@ -22,12 +22,7 @@ class LibraryMembership(Document):
         # get loan period and compute to_date by adding loan_period to from_date
         loan_period = frappe.db.get_single_value("Library Settings", "loan_period")
         self.to_date = frappe.utils.add_days(self.from_date, loan_period or 30)
-
-# @frappe.whitelist()
-# def membership_submit(membership_id):
-#     membership=frappe.get_doc("Library Membership", membership_id)
-#     # membership.payment_id = payment_id
-#     membership.submit()
+        
 @frappe.whitelist()
 def add_payment_to_membership(payment_id,membership_id):
 

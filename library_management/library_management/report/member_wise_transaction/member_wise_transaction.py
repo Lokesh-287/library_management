@@ -1,39 +1,9 @@
 # Copyright (c) 2026, Praveenkumar Dhanasekar and contributors
 # For license information, please see license.txt
 import frappe
-
+from library_management.library_management.api.member_transaction import get_member_transaction
 @frappe.whitelist()
 def execute(filters=None):
-	if not filters:
-		filters={}
-	conditions=[]
-	values={}
-	if filters.get("library_member"):
-		conditions.append("lt.library_member = %(library_member)s")
-		values["library_member"]=filters.get("library_member")
-	if filters.get("article"):
-		conditions.append("lt.article = %(article)s")
-		values["article"]=filters.get("article")
-	if filters.get("type"):
-		conditions.append("lt.type = %(type)s")
-		values["type"]=filters.get("type")
-	where=""
-	if conditions:
-		where="AND "+" AND ".join(conditions)
-		
-	query=f"""
-		select 
-		lt.library_member,
-		lm.full_name,
-		lt.article,
-		lt.type as transaction_type,
-		lt.date as transaction_date
-		from `tabLibrary Transaction` lt
-		inner join `tabLibrary Member` lm on lt.library_member=lm.name
-		WHERE lt.docstatus=1
-		{where}
-		order by lt.date desc
-		"""
 	columns = [
         {
             "label": "Library Member",
@@ -68,6 +38,6 @@ def execute(filters=None):
             "width": 130,
         },
     ]
-	data=frappe.db.sql(query,values,as_dict=True)
+	data=get_member_transaction(filters)
 	print(data,"---------")
 	return columns,data
