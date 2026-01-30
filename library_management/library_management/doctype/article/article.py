@@ -12,6 +12,7 @@ class Article(Document):
         if not self.isbn.isdigit() or len(self.isbn)!=10:
             frappe.throw("Invalide ISBN number")
         
+        
     def initialize_quantities(self):
         if self.is_new():
             if not self.quantity_available:
@@ -19,4 +20,5 @@ class Article(Document):
             
             if not self.quantity_issued:
                 self.quantity_issued = 0
+
             

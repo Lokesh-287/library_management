@@ -7,15 +7,16 @@
  "engine": "InnoDB",
  "field_order": [
   "library_transaction_section",
-  "article",
-  "library_member",
-  "name1",
   "type",
+  "library_member",
+  "article",
+  "user_name",
+  "email",
+  "column_break_oeba",
   "date",
   "amended_from",
   "quantity",
-  "transaction_id",
-  "is_returned"
+  "transaction_id"
  ],
  "fields": [
   {
@@ -46,6 +47,7 @@
    "options": "Issue\nReturn"
   },
   {
+   "default": "Today",
    "fieldname": "date",
    "fieldtype": "Date",
    "label": "Date"
@@ -61,17 +63,11 @@
    "search_index": 1
   },
   {
-   "fetch_from": "library_member.full_name",
-   "fieldname": "name1",
-   "fieldtype": "Data",
-   "label": "Name",
-   "read_only": 1
-  },
-  {
    "default": "1",
    "fieldname": "quantity",
    "fieldtype": "Int",
-   "label": "Quantity"
+   "label": "Quantity",
+   "read_only": 1
   },
   {
    "fieldname": "transaction_id",
@@ -80,17 +76,29 @@
    "options": "Library Transaction"
   },
   {
-   "default": "0",
-   "fieldname": "is_returned",
-   "fieldtype": "Check",
-   "label": "Is_Returned"
+   "fetch_from": "library_member.full_name",
+   "fieldname": "user_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_oeba",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "library_member.email",
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "email",
+   "options": "Email"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-01-23 15:40:09.725348",
+ "modified": "2026-01-28 15:59:35.375731",
  "modified_by": "Administrator",
  "module": "Library Management",
  "name": "Library Transaction",
@@ -98,6 +106,8 @@
  "owner": "Administrator",
  "permissions": [
   {
+   "amend": 1,
+   "cancel": 1,
    "create": 1,
    "delete": 1,
    "email": 1,
@@ -106,7 +116,9 @@
    "read": 1,
    "report": 1,
    "role": "System Manager",
+   "select": 1,
    "share": 1,
+   "submit": 1,
    "write": 1
   }
  ],

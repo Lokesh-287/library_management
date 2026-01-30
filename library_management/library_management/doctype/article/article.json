@@ -20,7 +20,9 @@
   "quantity_available",
   "quantity_issued",
   "section_break_wogd",
-  "description"
+  "description",
+  "gerne",
+  "multiselect_gerne"
  ],
  "fields": [
   {
@@ -104,12 +106,24 @@
    "fieldname": "quantity_issued",
    "fieldtype": "Int",
    "label": "Quantity_Issued"
+  },
+  {
+   "fieldname": "gerne",
+   "fieldtype": "Table",
+   "label": "Gerne",
+   "options": "Gerne"
+  },
+  {
+   "fieldname": "multiselect_gerne",
+   "fieldtype": "Table MultiSelect",
+   "label": "Multiselect Gerne",
+   "options": "Gerne"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-01-23 11:59:01.740546",
+ "modified": "2026-01-28 13:16:43.876145",
  "modified_by": "Administrator",
  "module": "Library Management",
  "name": "Article",

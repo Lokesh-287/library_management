@@ -118,7 +118,8 @@ app_license = "mit"
 # Permissions evaluated in scripted ways
 
 # permission_query_conditions = {
-# 	"Event": "frappe.desk.doctype.event.event.get_permission_query_conditions",
+# 	# "Event": "frappe.desk.doctype.event.event.get_permission_query_conditions",
+#     "Library Transaction": "library_management.permissions.library_transaction_query.library_transaction_query",
 # }
 #
 # has_permission = {

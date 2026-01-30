@@ -18,6 +18,11 @@ frappe.query_reports["Member Wise Transaction"] = {
 			fieldtype:"Select",
 			label:"Transaction Type",
 			options:["","Issue","Return"]
-		}
+		},{
+            fieldname: "transaction_id",
+            label: "Transaction Id",
+            fieldtype: "Data",
+            hidden: 1
+}
 	]
 };

@@ -17,33 +17,31 @@ class LibraryTransaction(Document):
             self.set_transaction_id()
 
     def set_transaction_id(self):
-        issued_id=frappe.db.get_value(
+        transation_list=frappe.db.get_list(
             "Library Transaction",
             {
                 "article":self.article,
                 'library_member':self.library_member,
-                "is_returned":0,
-                'docstatus':DocStatus.submitted()
+                "type": "Issue",
+                'docstatus':1
             },
-            "name"
+            ["name","transaction_id"]
         )
-        print("11111",issued_id)
+        issued_id=None
+        for transaction in transation_list:
+            if not transaction.get("transaction_id"):
+                issued_id=transaction.get("name")
+                break
         if(not issued_id):
-            print("22222")
-
             frappe.throw(f'{self.article} have not purchased by {self.library_member} you cant return this !')
         self.db_set("transaction_id",issued_id)
-        self.db_set("is_returned",1)
         frappe.db.set_value(
             "Library Transaction",
             issued_id,
             {
                 "transaction_id":self.name,
-                "is_returned":1
             } 
         )
-        
-        # print("22222")
         return
     
     def update_article_stock(self, qty_change):
@@ -66,15 +64,23 @@ class LibraryTransaction(Document):
             frappe.throw("Quantity must be greater than zero.")
         if (article.quantity_available or 0) < self.quantity:
             frappe.throw(f"Insufficient stock for {article.article_name}. Available: {article.quantity_available}")
-        isExist=frappe.db.exists(  
+        transation_list=frappe.db.get_list(  
             "Library Transaction",
             {
                 "article":self.article,
                 "library_member":self.library_member,
-                "is_returned":0,
-                "docstatus": DocStatus.submitted()
-            }
+                "type": "Issue",
+                'docstatus':1
+            },
+            ["transaction_id"]
+            
         )
+        isExist=False
+        for trans in transation_list:
+            if(not trans.get("transaction_id")):
+                isExist=True
+                break
+
         if(isExist):
             frappe.throw(f'{self.article} is alreay is your hand you cant purchase the same book twise ')
 
@@ -95,6 +101,7 @@ class LibraryTransaction(Document):
                 "type": "Issue",
                 "docstatus": DocStatus.submitted(),
             },
+            
         )
         if count >= max_articles:
             frappe.throw("Maximum limit reached for issuing articles")
@@ -112,3 +119,20 @@ class LibraryTransaction(Document):
         )
         if not valid_membership:
             frappe.throw("The member does not have a valid membership")
+    
+    def on_cancel(self):
+        # 1. Reverse the Article Stock
+        if self.type == "Issue":
+            self.update_article_stock(self.quantity)
+        elif self.type == "Return":
+            self.update_article_stock(-self.quantity)
+            
+        # 2. Break the link between Transactions if it's a Return
+        if self.type == "Return" and self.transaction_id:
+            frappe.db.set_value(
+                "Library Transaction", 
+                self.transaction_id, 
+                "transaction_id", 
+                None
+            )
+    
